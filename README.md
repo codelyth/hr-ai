@@ -49,3 +49,37 @@ An AI-powered multimodal system for speaker identification, speech transcription
    `python -m pip install -r requirements.txt`
 
 4. Copy `.env.example` to `.env` and configure the required environment variables.
+
+## Computer Vision Module
+
+The `vision/` directory contains the live/video facial analysis pipeline. Its
+native C/C++ engine currently provides:
+
+- OpenCV camera and video ingestion;
+- YuNet face detection and stable multi-person `track_id` values;
+- 478 MediaPipe 3D face landmarks and 52 blendshapes;
+- seven basic facial-expression probabilities with temporal smoothing;
+- frame quality, head-motion and non-rigid facial-motion measurements;
+- versioned JSONL output for dataset collection;
+- explicit uncertainty and `valid_for_employment_decision=false` safeguards.
+
+Install the Python research environment and download the externally licensed
+model assets:
+
+```powershell
+cd vision
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e ".[mediapipe,dev]"
+.\scripts\download-models.ps1
+```
+
+Build and test the native engine using the commands in
+[`vision/README.md`](vision/README.md), then start the live preview with:
+
+```powershell
+.\native\run-camera.ps1 -Camera 0
+```
+
+The `lie`/`truth` fields are reserved research outputs and are not exposed as
+predictions until a separately documented model is trained and evaluated.

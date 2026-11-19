@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+outputs/
+*.jsonl
+native/build*/
+assets/*.onnx
+assets/*.task

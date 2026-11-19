@@ -1,0 +1,33 @@
+schema_version: "1.0"
+input:
+  max_faces: 2
+  candidate_track_id: null
+  frame_stride: 1
+quality:
+  min_brightness: 35.0
+  max_brightness: 225.0
+  min_contrast: 20.0
+  min_blur_variance: 70.0
+tracking:
+  max_track_gap_ms: 750
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+live:
+  rolling_window_ms: 5000
+  update_interval_ms: 1000
+  min_valid_observation_ms: 2000
+predictions:
+  active_threshold: 0.5
+  labels:
+    - neutral
+    - happy
+    - sad
+    - angry
+    - fear
+    - disgust
+    - surprise
+    - contempt
+    - stress
+    - lie
+    - truth
+    - other
