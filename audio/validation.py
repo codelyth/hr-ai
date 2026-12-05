@@ -4,7 +4,11 @@ from pathlib import Path
 
 import soundfile as sf
 
-from config import AUDIO_CHANNELS, AUDIO_SAMPLE_RATE
+from config import (
+    AUDIO_CHANNELS,
+    AUDIO_DURATION_TOLERANCE_MS,
+    AUDIO_SAMPLE_RATE,
+)
 
 
 def validate_analysis_audio(audio_path: str | Path) -> dict:
@@ -43,4 +47,30 @@ def validate_analysis_audio(audio_path: str | Path) -> dict:
         "subtype": info.subtype,
         "sample_count": info.frames,
         "duration_seconds": info.frames / info.samplerate,
+    }
+
+def compare_audio_durations(
+    source_duration_seconds: float | None,
+    analysis_duration_seconds: float,
+) -> dict:
+    """Compare durations without claiming audiovisual synchronization."""
+    if source_duration_seconds is None:
+        return {
+            "status": "unavailable",
+            "difference_ms": None,
+            "tolerance_ms": AUDIO_DURATION_TOLERANCE_MS,
+        }
+
+    difference_ms = abs(
+        analysis_duration_seconds - source_duration_seconds
+    ) * 1000
+
+    return {
+        "status": (
+            "within_tolerance"
+            if difference_ms <= AUDIO_DURATION_TOLERANCE_MS
+            else "outside_tolerance"
+        ),
+        "difference_ms": difference_ms,
+        "tolerance_ms": AUDIO_DURATION_TOLERANCE_MS,
     }

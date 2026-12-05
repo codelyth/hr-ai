@@ -6,7 +6,10 @@ import re
 import shutil
 
 from audio.quality import analyze_basic_quality
-from audio.validation import validate_analysis_audio
+from audio.validation import (
+    compare_audio_durations,
+    validate_analysis_audio,
+)
 from audio.extraction import extract_audio
 from audio.metadata import get_audio_metadata
 from config import PROCESSED_AUDIO_DIR
@@ -45,6 +48,10 @@ def prepare_audio(
             "session_id": session_id,
             "original_filename": source.name,
             "source_audio": source_metadata,
+            "duration_check": compare_audio_durations(
+                source_metadata.get("audio_duration_seconds"),
+                analysis_metadata["duration_seconds"],
+            ),
             "analysis_audio": {
                 **analysis_metadata,
                 "denoise_applied": False,

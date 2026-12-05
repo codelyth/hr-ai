@@ -98,7 +98,7 @@ class TestAudioPreparation(unittest.TestCase):
         ):
             with patch(
                 "audio.preparation.validate_analysis_audio",
-                return_value={},
+                return_value={"duration_seconds": 3.0},
             ):
                 with patch(
                     "audio.preparation.analyze_basic_quality",

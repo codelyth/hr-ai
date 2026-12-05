@@ -24,6 +24,11 @@ AUDIO_CHANNELS = 1
 QUALITY_NEAR_FULL_SCALE_THRESHOLD = 0.999
 QUALITY_NEAR_FULL_SCALE_WARNING_RATIO = 0.01
 
+# Number of audio frames read at a time for quality analysis
+QUALITY_BLOCK_SIZE = 65_536
+
+# Initial tolerance for source/output audio duration comparison
+AUDIO_DURATION_TOLERANCE_MS = 100.0
 
 def create_data_directories() -> None:
     """Create local directories required by the processing pipeline."""
