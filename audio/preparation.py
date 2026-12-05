@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 
+from audio.quality import analyze_basic_quality
 from audio.validation import validate_analysis_audio
 from audio.extraction import extract_audio
 from audio.metadata import get_audio_metadata
@@ -32,10 +33,12 @@ def prepare_audio(
 
     audio_path = session_dir / "analysis_raw.wav"
     metadata_path = session_dir / "metadata.json"
+    quality_path = session_dir / "quality.json"
 
     try:
         extract_audio(source, audio_path)
         analysis_metadata = validate_analysis_audio(audio_path)
+        quality_report = analyze_basic_quality(audio_path)
 
         metadata = {
             "schema_version": "0.1",
@@ -49,7 +52,22 @@ def prepare_audio(
         }
 
         with metadata_path.open("w", encoding="utf-8") as file:
-            json.dump(metadata, file, ensure_ascii=False, indent=2)
+            json.dump(
+                metadata,
+                file,
+                ensure_ascii=False,
+                indent=2,
+                allow_nan=False,
+            )
+
+        with quality_path.open("w", encoding="utf-8") as file:
+            json.dump(
+                quality_report,
+                file,
+                ensure_ascii=False,
+                indent=2,
+                allow_nan=False,
+            )
 
     except Exception as exc:
         try:

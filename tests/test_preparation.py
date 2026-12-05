@@ -88,6 +88,31 @@ class TestAudioPreparation(unittest.TestCase):
             (self.output_dir / "FAILED_VALIDATION").exists()
         )
 
+    def test_quality_failure_removes_session(self):
+        def create_output(source, destination):
+            destination.write_bytes(b"test audio")
+
+        with patch(
+            "audio.preparation.extract_audio",
+            side_effect=create_output,
+        ):
+            with patch(
+                "audio.preparation.validate_analysis_audio",
+                return_value={},
+            ):
+                with patch(
+                    "audio.preparation.analyze_basic_quality",
+                    side_effect=ValueError("Simulated quality failure"),
+                ):
+                    with self.assertRaisesRegex(
+                        ValueError,
+                        "Simulated quality failure",
+                    ):
+                        prepare_audio("unused.mp4", "FAILED_QUALITY")
+
+        self.assertFalse(
+            (self.output_dir / "FAILED_QUALITY").exists()
+        )
 
 if __name__ == "__main__":
     unittest.main()

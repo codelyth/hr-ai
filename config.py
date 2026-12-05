@@ -20,6 +20,10 @@ VISION_DIR = BASE_DIR / "vision"
 AUDIO_SAMPLE_RATE = 16_000
 AUDIO_CHANNELS = 1
 
+# Basic quality heuristics for normalized audio samples
+QUALITY_NEAR_FULL_SCALE_THRESHOLD = 0.999
+QUALITY_NEAR_FULL_SCALE_WARNING_RATIO = 0.01
+
 
 def create_data_directories() -> None:
     """Create local directories required by the processing pipeline."""
