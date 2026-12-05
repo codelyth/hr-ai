@@ -3,11 +3,12 @@
 from pathlib import Path
 
 import soundfile as sf
-
+import math
 from config import (
     AUDIO_CHANNELS,
     AUDIO_DURATION_TOLERANCE_MS,
     AUDIO_SAMPLE_RATE,
+    MIN_SPEECH_REGION_DURATION_MS,
 )
 
 
@@ -73,4 +74,24 @@ def compare_audio_durations(
         ),
         "difference_ms": difference_ms,
         "tolerance_ms": AUDIO_DURATION_TOLERANCE_MS,
+    }
+
+def check_speech_duration(detected_region_duration_ms: float) -> dict:
+    """Check only the minimum detected speech-region duration."""
+    if (
+        not math.isfinite(detected_region_duration_ms)
+        or detected_region_duration_ms < 0
+    ):
+        raise ValueError("Speech-region duration must be finite and non-negative.")
+
+    sufficient = (
+        detected_region_duration_ms >= MIN_SPEECH_REGION_DURATION_MS
+    )
+
+    return {
+        "check": "minimum_speech_region_duration",
+        "passed": sufficient,
+        "measured_duration_ms": detected_region_duration_ms,
+        "minimum_duration_ms": MIN_SPEECH_REGION_DURATION_MS,
+        "reason": None if sufficient else "INSUFFICIENT_SPEECH",
     }

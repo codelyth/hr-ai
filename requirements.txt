@@ -2,3 +2,5 @@ numpy
 librosa
 soundfile
 python-dotenv
+silero-vad==6.3
+torch==2.15.0

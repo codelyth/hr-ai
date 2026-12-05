@@ -30,6 +30,15 @@ QUALITY_BLOCK_SIZE = 65_536
 # Initial tolerance for source/output audio duration comparison
 AUDIO_DURATION_TOLERANCE_MS = 100.0
 
+# Initial voice activity detection settings
+VAD_THRESHOLD = 0.5
+VAD_MIN_SPEECH_DURATION_MS = 250
+VAD_MIN_SILENCE_DURATION_MS = 100
+VAD_SPEECH_PAD_MS = 30
+
+# Minimum detected speech-region duration for downstream prediction
+MIN_SPEECH_REGION_DURATION_MS = 2_000
+
 def create_data_directories() -> None:
     """Create local directories required by the processing pipeline."""
     RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
