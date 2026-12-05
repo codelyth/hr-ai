@@ -4,13 +4,24 @@ from dotenv import load_dotenv
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parent
 
-# Load environment variables
+# Load local environment variables
 load_dotenv(BASE_DIR / ".env")
 
-# Project directories
+# Local data directories
 DATA_DIR = BASE_DIR / "data"
+RAW_DATA_DIR = DATA_DIR / "raw"
+PROCESSED_AUDIO_DIR = DATA_DIR / "processed" / "audio"
+
+# Source code directories
 AUDIO_DIR = BASE_DIR / "audio"
 VISION_DIR = BASE_DIR / "vision"
 
-# Create local data directory if missing
-DATA_DIR.mkdir(exist_ok=True)
+# Default speech-processing audio format
+AUDIO_SAMPLE_RATE = 16_000
+AUDIO_CHANNELS = 1
+
+
+def create_data_directories() -> None:
+    """Create local directories required by the processing pipeline."""
+    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    PROCESSED_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
